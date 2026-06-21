@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  yolo-toolkit:
+    build: .
+    image: yolo-dataset-toolkit:latest
+    container_name: yolo-dataset-toolkit-app
+    ports:
+      - "8080:8080"
+      - "5900:5900"
+    volumes:
+      # Gắn kết (Mount) thư mục chứa ảnh/nhãn ở máy thật vào container để xử lý trực tiếp.
+      # Thay thế dấu chấm '.' bằng đường dẫn thư mục dataset thực tế trên máy của bạn nếu muốn.
+      - ./datasets:/app/datasets
+      # Mount thư mục chứa model .pt để không bị mất khi tắt container hoặc để chia sẻ model
+      - ./models:/app/models
+    environment:
+      - TZ=Asia/Ho_Chi_Minh
+    restart: unless-stopped
